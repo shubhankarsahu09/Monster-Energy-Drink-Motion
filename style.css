@@ -1,0 +1,481 @@
+:root {
+    --background: #050505;
+    --foreground: #ffffff;
+    --accent: #d1d5db; /* Silver */
+    --font-outfit: 'Outfit', sans-serif;
+}
+
+/* Global Reset & Measurement Audit */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-outfit);
+    overflow-x: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+::selection {
+    background: #ffffff;
+    color: #000000;
+}
+
+/* Loading Screen */
+#loader {
+    position: fixed;
+    inset: 0;
+    background: var(--background);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.8s ease-in-out;
+}
+
+.loader-line-container {
+    width: 200px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+#loader-line {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background: white;
+    transition: width 0.3s ease-out;
+}
+
+#loader-text {
+    margin-top: 30px;
+    font-size: 10px;
+    letter-spacing: 0.5em;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+}
+
+/* Page Layout */
+main {
+    position: relative;
+}
+
+/* Scroll Progress */
+#scroll-progress-container {
+    position: fixed;
+    top: 50px;
+    right: 50px;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    font-size: 9px;
+    letter-spacing: 0.4em;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+}
+
+.progress-bar-bg {
+    width: 60px;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    overflow: hidden;
+}
+
+#progress-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: white;
+    transform-origin: left;
+}
+
+/* Sticky Sequence */
+#sequence-container {
+    height: 600dvh; /* Scroll length */
+    background: var(--background);
+}
+
+.sticky-wrapper {
+    position: sticky;
+    top: 0;
+    height: 100dvh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+canvas {
+    width: 100%;
+    height: 100%;
+    object-contain: contain;
+    pointer-events: none;
+}
+
+/* Beats (Text Overlays) */
+#beats-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.beat {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 0 20px;
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.beat-title {
+    font-size: clamp(3rem, 10vw, 8rem);
+    font-weight: 900;
+    color: white;
+    margin-bottom: 24px;
+    text-transform: uppercase;
+    line-height: 0.9;
+    letter-spacing: 0.2em;
+}
+
+.beat-subtitle {
+    font-size: clamp(10px, 1.5vw, 12px);
+    letter-spacing: 0.5em;
+    color: rgba(255, 255, 255, 0.4);
+    text-transform: uppercase;
+    font-weight: 500;
+}
+
+/* CTA */
+#cta-container {
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.cta-button {
+    background: white;
+    color: black;
+    border: none;
+    padding: 20px 60px;
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 0.5em;
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.cta-button:hover {
+    padding: 20px 80px;
+}
+
+.cta-button .cta-text {
+    position: relative;
+    z-index: 1;
+}
+
+.cta-bg {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #e2e2e2;
+    transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cta-button:hover .cta-bg {
+    transform: translateY(-100%);
+}
+
+/* Specs Section (Down Page) */
+#specs-section {
+    padding: 15vh 10vw;
+    background: var(--background);
+    position: relative;
+    z-index: 5;
+}
+
+.specs-header {
+    text-align: center;
+    margin-bottom: 10vh;
+}
+
+.specs-subtitle {
+    font-size: 10px;
+    letter-spacing: 0.6em;
+    color: rgba(255, 255, 255, 0.4);
+    margin-bottom: 20px;
+}
+
+.specs-title {
+    font-size: clamp(2rem, 5vw, 4rem);
+    font-weight: 900;
+    color: white;
+}
+
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px;
+    margin-bottom: 10vh;
+}
+
+.spec-card {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 60px 40px;
+    text-align: center;
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    backdrop-filter: blur(10px);
+}
+
+.spec-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-10px);
+}
+
+.spec-icon {
+    font-size: 60px;
+    font-weight: 900;
+    margin-bottom: 24px;
+    color: white;
+}
+
+.spec-label {
+    font-size: 12px;
+    letter-spacing: 0.4em;
+    margin-bottom: 16px;
+    color: white;
+    font-weight: 700;
+}
+
+.spec-desc {
+    font-size: 13px;
+    line-height: 1.8;
+    color: rgba(255, 255, 255, 0.4);
+    font-weight: 300;
+}
+
+.nutrition-container {
+    max-width: 800px;
+    margin: 0 auto;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 60px;
+}
+
+.nutrition-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 60px;
+}
+
+.nutrition-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.nutrition-item span:last-child {
+    color: white;
+    font-weight: 700;
+}
+
+/* Footer */
+footer {
+    padding: 10vh 10vw 5vh;
+    background: #000;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-brand {
+    text-align: center;
+    margin-bottom: 8vh;
+}
+
+.monster-logo {
+    font-size: 3rem;
+    font-weight: 900;
+    letter-spacing: 0.1em;
+    margin-bottom: 12px;
+}
+
+.monster-tagline {
+    font-size: 9px;
+    letter-spacing: 0.8em;
+    color: rgba(255, 255, 255, 0.3);
+}
+
+.footer-legal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 40px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 9px;
+    color: rgba(255, 255, 255, 0.2);
+    letter-spacing: 0.1em;
+}
+
+.footer-links {
+    display: flex;
+    gap: 30px;
+}
+
+.footer-links a {
+    color: inherit;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: white;
+}
+
+/* Reveal Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 1s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.text-glow {
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Overlay Effects */
+.noise-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.04;
+    background: url('https://grainy-gradients.vercel.app/noise.svg');
+    filter: contrast(150%) brightness(150%);
+}
+
+.vignette {
+    position: fixed;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    background: radial-gradient(circle at center, transparent 0%, transparent 50%, rgba(5, 5, 5, 0.8) 100%);
+}
+
+/* Mobile Tweaks */
+@media (max-width: 1024px) {
+    .beat-title {
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        letter-spacing: 0.1em;
+    }
+    #scroll-progress-container {
+        right: 30px;
+        top: 30px;
+    }
+}
+
+@media (max-width: 768px) {
+    #scroll-progress-container {
+        display: none;
+    }
+    
+    .beat-title {
+        font-size: clamp(2rem, 10vw, 3rem);
+        margin-bottom: 12px;
+    }
+    
+    .beat-subtitle {
+        font-size: 9px;
+        letter-spacing: 0.3em;
+        max-width: 80vw;
+    }
+
+    #specs-section {
+        padding: 10vh 6vw;
+    }
+
+    .specs-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .spec-card {
+        padding: 40px 30px;
+    }
+
+    .nutrition-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    #cta-container {
+        bottom: 30px;
+    }
+
+    .cta-button {
+        padding: 16px 40px;
+        font-size: 9px;
+        width: 80vw;
+    }
+    
+    .cta-button:hover {
+        padding: 16px 45px;
+    }
+
+    .footer-brand .monster-logo {
+        font-size: 2rem;
+    }
+
+    .footer-legal {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+}
+
+@media (max-height: 700px) {
+    .beat-title {
+        font-size: 2.5rem;
+    }
+    .spec-icon {
+        font-size: 40px;
+    }
+}

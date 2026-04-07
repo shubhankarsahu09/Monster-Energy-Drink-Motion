@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monster Energy | Zero Ultra Experience</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100;300;400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loader">
+        <div class="loader-line-container">
+            <div id="loader-line"></div>
+        </div>
+        <p id="loader-text">ULTRA LOADING 0%</p>
+    </div>
+
+    <main>
+        <!-- Scroll Progress -->
+        <div id="scroll-progress-container">
+            <span>Ultra Experience</span>
+            <div class="progress-bar-bg">
+                <div id="progress-bar-fill"></div>
+            </div>
+        </div>
+
+        <!-- Sticky Canvas Container -->
+        <div id="sequence-container">
+            <div class="sticky-wrapper">
+                <canvas id="monster-canvas"></canvas>
+            </div>
+        </div>
+
+        <!-- Text Overlays (Animated via JS) -->
+        <div id="beats-container">
+            <div class="beat" data-start="0" data-end="0.12">
+                <h2 class="beat-title italic">ZERO ULTRA</h2>
+                <p class="beat-subtitle">Unleash the Ultra Beast.</p>
+            </div>
+            <div class="beat" data-start="0.22" data-end="0.38">
+                <h2 class="beat-title italic">FROZEN PURITY</h2>
+                <p class="beat-subtitle">A crisp, refreshing eruption of citrus and ice.</p>
+            </div>
+            <div class="beat" data-start="0.48" data-end="0.64">
+                <h2 class="beat-title italic">ENGINEERED ENERGY</h2>
+                <p class="beat-subtitle">Zero sugar. Full Monster flavour profile.</p>
+            </div>
+            <div class="beat" data-start="0.74" data-end="0.9">
+                <h2 class="beat-title italic">REFRESH REFINED</h2>
+                <p class="beat-subtitle">The world’s most refreshing energy experience.</p>
+            </div>
+        </div>
+
+        <!-- CTA -->
+        <div id="cta-container">
+            <button class="cta-button" onclick="scrollToSpecs()">
+                <span class="cta-text">Unleash the Beast</span>
+                <div class="cta-bg"></div>
+            </button>
+        </div>
+
+        <!-- Specs Section (Down Page) -->
+        <section id="specs-section">
+            <div class="specs-header reveal">
+                <h3 class="specs-subtitle text-glow">THE SCIENCE OF ULTRA</h3>
+                <h2 class="specs-title italic">ENGINEERED ENERGY</h2>
+            </div>
+
+            <div class="specs-grid">
+                <!-- Feature Card 1 -->
+                <div class="spec-card reveal">
+                    <div class="spec-icon">0</div>
+                    <h4 class="spec-label">SUGAR</h4>
+                    <p class="spec-desc">Zero calories. Zero compromise. Lighter taste, full profile.</p>
+                </div>
+                <!-- Feature Card 2 -->
+                <div class="spec-card reveal">
+                    <div class="spec-icon">150</div>
+                    <h4 class="spec-label">MG CAFFEINE</h4>
+                    <p class="spec-desc">The perfect dosage for mental focus and sustained performance.</p>
+                </div>
+                <!-- Feature Card 3 -->
+                <div class="spec-card reveal">
+                    <div class="spec-icon">B</div>
+                    <h4 class="spec-label">VITAMINS</h4>
+                    <p class="spec-desc">B3, B5, B6 and B12 to support natural energy metabolism.</p>
+                </div>
+            </div>
+
+            <div class="nutrition-container reveal">
+                <div class="nutrition-grid">
+                    <div class="nutrition-item"><span>Taurine</span><span>1000mg</span></div>
+                    <div class="nutrition-item"><span>Panax Ginseng</span><span>200mg</span></div>
+                    <div class="nutrition-item"><span>L-Carnitine</span><span>50mg</span></div>
+                    <div class="nutrition-item"><span>Inositol</span><span>2mg</span></div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <div class="footer-brand reveal">
+                <h1 class="monster-logo italic">MONSTER ENERGY®</h1>
+                <p class="monster-tagline">ZERO ULTRA / UNLEASH THE BEAST</p>
+            </div>
+            <div class="footer-legal">
+                <p>© 2026 Monster Energy Company. All Rights Reserved.</p>
+                <div class="footer-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Use</a>
+                </div>
+            </div>
+        </footer>
+
+        <!-- Noise & Effects -->
+        <div class="noise-overlay"></div>
+        <div class="vignette"></div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
